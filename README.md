@@ -4,21 +4,25 @@
 
 ---
 
-## ⚡ Quick Setup (NEW!)
+## ⚡ Quick Start — One Click!
 
-### Windows (One-Click)
+### 🪟 Windows
+```
+Double-click  →  START.bat
+```
+**That's it!** START.bat automatically:
+- ✅ Checks Node.js & Python
+- ✅ Creates Python virtual environment
+- ✅ Installs all dependencies (first time)
+- ✅ Starts the backend server (`backend.py`)
+- ✅ Starts the frontend + opens browser
+
+### 🍎 macOS / Linux
 ```bash
-setup_windows.bat  # Auto-installs everything
-start_local.bat    # Starts backend + frontend
+chmod +x setup.sh && ./setup.sh
 ```
 
-### macOS / Linux
-```bash
-chmod +x setup.sh && ./setup.sh  # Auto-installs everything
-bash start_local.sh               # Starts backend + frontend
-```
-
-**→ See [QUICK_START.md](QUICK_START.md) for 3-minute setup**
+**→ See [QUICK_START.md](QUICK_START.md) for details**
 
 ---
 
