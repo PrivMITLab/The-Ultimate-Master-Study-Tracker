@@ -343,8 +343,19 @@ const PROVIDERS = [
   { id: "openai", name: "OpenAI ChatGPT", needsKey: true, defaultModel: "gpt-4o-mini" },
   { id: "mistral", name: "Mistral AI", needsKey: true, defaultModel: "mistral-tiny" },
   { id: "grok", name: "xAI Grok", needsKey: true, defaultModel: "grok-beta" },
-  { id: "ollama", name: "Ollama (Local Offline)", needsKey: false, defaultModel: "llama3" }
+  { id: "ollama", name: "Ollama (Local Offline)", needsKey: false, defaultModel: "llama3" },
+  { id: "custom", name: "Custom Provider (OpenAI-compatible)", needsKey: true, defaultModel: "" }
 ] as const;
+
+/** Normalize a custom base URL into a full chat-completions endpoint */
+function buildCustomEndpoint(baseUrl: string): string {
+  let url = (baseUrl || "").trim().replace(/\/+$/, "");
+  if (!url) return "";
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (/\/chat\/completions$/i.test(url)) return url;
+  if (/\/v\d+$/i.test(url)) return `${url}/chat/completions`;
+  return `${url}/v1/chat/completions`;
+}
 
 // ─── Groq-specific model list ──────────────────────────────────────────
 const GROQ_MODELS = [
@@ -365,7 +376,7 @@ const HARDWARE_PROFILES = [
 ];
 
 // ─── Helper: build endpoint + headers per provider ─────────────────────
-function getProviderEndpoint(provider: AiConfig["provider"], _model: string, ollamaUrl: string) {
+function getProviderEndpoint(provider: AiConfig["provider"], _model: string, ollamaUrl: string, customBaseUrl?: string) {
   switch (provider) {
     case "openai":  return "https://api.openai.com/v1/chat/completions";
     case "groq":    return "https://api.groq.com/openai/v1/chat/completions";
@@ -373,6 +384,7 @@ function getProviderEndpoint(provider: AiConfig["provider"], _model: string, oll
     case "mistral": return "https://api.mistral.ai/v1/chat/completions";
     case "grok":    return "https://api.x.ai/v1/chat/completions";
     case "ollama":  return `${ollamaUrl}/v1/chat/completions`;
+    case "custom":  return buildCustomEndpoint(customBaseUrl || "");
     default:        return "";
   }
 }
@@ -399,6 +411,8 @@ export function AIAssistantPage() {
   const [apiKey, setApiKey]         = useState(aiConfig?.apiKey ?? "");
   const [model, setModel]           = useState(aiConfig?.model ?? "local-rules");
   const [ollamaUrl, setOllamaUrl]   = useState(aiConfig?.ollamaUrl ?? "http://localhost:11434");
+  const [customName, setCustomName] = useState(aiConfig?.customName ?? "");
+  const [customBaseUrl, setCustomBaseUrl] = useState(aiConfig?.customBaseUrl ?? "");
   const [groqStreaming, setGroqStreaming] = useState(true); // streaming ON by default for Groq
 
   // Keep separate API keys for each provider
@@ -412,6 +426,7 @@ export function AIAssistantPage() {
       groq: "",
       ollama: "",
       local_rules: "",
+      custom: "",
     };
     if (aiConfig?.apiKeys) {
       Object.assign(initialKeys, aiConfig.apiKeys);
@@ -422,7 +437,8 @@ export function AIAssistantPage() {
     return initialKeys;
   });
 
-  const [showConfig, setShowConfig]         = useState(false);
+  const [showConfig, setShowConfig]         = useState(true);
+  const configPanelRef = useRef<HTMLDivElement | null>(null);
   const [hardwareSuggestion, setHardwareSuggestion] = useState("");
   const [detectedModels, setDetectedModels] = useState<string[]>([]);
   const [detecting, setDetecting]           = useState(false);
@@ -477,6 +493,8 @@ export function AIAssistantPage() {
       setApiKey(aiConfig.apiKey || "");
       setModel(aiConfig.model || "");
       setOllamaUrl(aiConfig.ollamaUrl || "http://localhost:11434");
+      setCustomName(aiConfig.customName || "");
+      setCustomBaseUrl(aiConfig.customBaseUrl || "");
       
       const newKeys = {
         gemini: "",
@@ -487,6 +505,7 @@ export function AIAssistantPage() {
         groq: "",
         ollama: "",
         local_rules: "",
+        custom: "",
         ...aiConfig.apiKeys
       };
       if (aiConfig.provider && aiConfig.apiKey) {

@@ -122,11 +122,15 @@ export interface UserProfile {
 }
 
 export interface AiConfig {
-  provider: "gemini" | "cerebras" | "openai" | "mistral" | "grok" | "ollama" | "local_rules" | "groq";
+  provider: "gemini" | "cerebras" | "openai" | "mistral" | "grok" | "ollama" | "local_rules" | "groq" | "custom";
   apiKey: string;
   model: string;
   ollamaUrl: string;
   apiKeys?: Record<string, string>;
+  /** Custom OpenAI-compatible provider display name */
+  customName?: string;
+  /** Custom OpenAI-compatible base URL, e.g. https://api.example.com/v1 */
+  customBaseUrl?: string;
 }
 
 export type CloudSyncStatus = "idle" | "syncing" | "synced" | "error";

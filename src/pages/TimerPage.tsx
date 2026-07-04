@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { format, addDays } from "date-fns";
+import { format, addDays, isSameDay } from "date-fns";
 import { Panel } from "@/components/common/Panel";
 import { SessionEditor } from "@/components/session/SessionEditor";
 import { SessionForm } from "@/components/session/SessionForm";
@@ -32,6 +32,7 @@ export function TimerPage() {
   const { activeSession, elapsedSeconds, remainingSeconds, progress } = useTimer();
   const [editingSession, setEditingSession] = useState<StudySession | null>(null);
   const [filter, setFilter] = useState<"all" | "planned" | "completed" | "in_progress">("all");
+  const [dateScope, setDateScope] = useState<"today" | "all_dates">("today");
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const showMessage = (msg: string) => {
@@ -46,9 +47,12 @@ export function TimerPage() {
 
   const filteredSessions = useMemo(() => {
     const sorted = [...sessions].sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
-    if (filter === "all") return sorted;
-    return sorted.filter((s) => s.status === filter);
-  }, [sessions, filter]);
+    const scoped = dateScope === "today"
+      ? sorted.filter((s) => isSameDay(new Date(s.startTime), new Date()))
+      : sorted;
+    if (filter === "all") return scoped;
+    return scoped.filter((s) => s.status === filter);
+  }, [sessions, filter, dateScope]);
 
   // Redundant visibility listener removed as it is now handled by useTimer hook with PiP awareness.
 
@@ -256,9 +260,27 @@ export function TimerPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-xl font-semibold text-white">📋 Study Sessions</h3>
-              <p className="text-sm text-slate-400">All tasks visible with 12-hour timing • Click Edit for reschedule/clone</p>
+              <p className="text-sm text-slate-400">
+                {dateScope === "today"
+                  ? `Showing today's tasks • ${format(new Date(), "EEEE, MMMM d, yyyy")}`
+                  : "Showing all dates • Click Edit for reschedule/clone"}
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
+              <div className="flex rounded-xl border border-white/10 bg-slate-950/60 p-0.5">
+                {(["today", "all_dates"] as const).map((scope) => (
+                  <button
+                    key={scope}
+                    onClick={() => setDateScope(scope)}
+                    className={`rounded-[10px] px-3 py-1.5 text-xs font-semibold transition-all ${dateScope === scope
+                      ? "bg-cyan-500/20 text-cyan-200 border border-cyan-400/30"
+                      : "text-slate-400 hover:text-white border border-transparent"
+                      }`}
+                  >
+                    {scope === "today" ? "📅 Today" : "🗓️ All Dates"}
+                  </button>
+                ))}
+              </div>
               {(["all", "planned", "in_progress", "completed"] as const).map((f) => (
                 <button
                   key={f}
@@ -282,7 +304,11 @@ export function TimerPage() {
                 className="rounded-2xl bg-white/5 p-6 text-center"
               >
                 <p className="text-3xl">📭</p>
-                <p className="mt-2 text-sm text-slate-300">No sessions found. Create one below!</p>
+                <p className="mt-2 text-sm text-slate-300">
+                  {dateScope === "today"
+                    ? "No tasks for today. Create one below or switch to All Dates."
+                    : "No sessions found. Create one below!"}
+                </p>
               </motion.div>
             ) : (
               filteredSessions.map((session: StudySession, i: number) => {
