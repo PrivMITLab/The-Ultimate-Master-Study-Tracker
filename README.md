@@ -4,16 +4,22 @@
 
 **The professional-grade, strict productivity ecosystem built for relentless learners.**
 
+<!-- ============ LIVE DEMO ============ -->
+### 🔴 [**► LAUNCH LIVE APP**](https://study-tracker-app-pied.vercel.app/) &nbsp;•&nbsp; 📦 [**View Source**](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker)
+
 <!-- ============ BADGES ============ -->
-[![Stars](https://img.shields.io/github/stars/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=github&color=FFD700&label=Stars)](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers)
-[![Forks](https://img.shields.io/github/forks/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=git&color=00C2FF&label=Forks)](https://github.com/sudhirsingh01/FlowTrack-Pro/network/members)
-[![Contributors](https://img.shields.io/github/contributors/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=opensourceinitiative&color=32CD32&label=Contributors)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
-[![Issues](https://img.shields.io/github/issues/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=github&color=FF6B6B&label=Issues)](https://github.com/sudhirsingh01/FlowTrack-Pro/issues)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-study--tracker--app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://study-tracker-app-pied.vercel.app/)
+[![Stars](https://img.shields.io/github/stars/SudhirDevOps1/The-Ultimate-Master-Study-Tracker?style=for-the-badge&logo=github&color=FFD700&label=Stars)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/stargazers)
+[![Forks](https://img.shields.io/github/forks/SudhirDevOps1/The-Ultimate-Master-Study-Tracker?style=for-the-badge&logo=git&color=00C2FF&label=Forks)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/network/members)
+[![Contributors](https://img.shields.io/github/contributors/SudhirDevOps1/The-Ultimate-Master-Study-Tracker?style=for-the-badge&logo=opensourceinitiative&color=32CD32&label=Contributors)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/graphs/contributors)
+[![Issues](https://img.shields.io/github/issues/SudhirDevOps1/The-Ultimate-Master-Study-Tracker?style=for-the-badge&logo=github&color=FF6B6B&label=Issues)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/SudhirDevOps1/The-Ultimate-Master-Study-Tracker?style=for-the-badge&logo=git&color=8A2BE2&label=Last%20Commit)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/commits)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge&logo=opensourceinitiative)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge&logo=git)](CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge&logo=git)](#-how-to-contribute)
 [![Made with React](https://img.shields.io/badge/Made%20with-React%2018-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/Type%20Safe-TypeScript-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel)](https://study-tracker-app-pied.vercel.app/)
 
 <sub>⭐ If FlowTrack Pro helps you focus better, **star this repo** — it genuinely motivates continued development!</sub>
 
@@ -23,6 +29,7 @@
 
 ## 📚 Table of Contents
 
+- [Live Demo](#-live-demo)
 - [Quick Start](#-quick-start--one-click)
 - [Executive Summary](#-executive-summary)
 - [Premium Design Philosophy](#-premium-design-philosophy)
@@ -41,6 +48,28 @@
 - [🌠 Stargazers Over Time](#-stargazers-over-time)
 - [How to Contribute](#-how-to-contribute)
 - [Version Credits & Info](#-version-credits--info)
+
+---
+
+## 🌍 Live Demo
+
+> **Try FlowTrack Pro right now — no install, no signup, no backend required.**
+
+<div align="center">
+
+### 👉 [**https://study-tracker-app-pied.vercel.app/**](https://study-tracker-app-pied.vercel.app/) 👈
+
+</div>
+
+| | |
+|---|---|
+| 🌐 **Live App** | [study-tracker-app-pied.vercel.app](https://study-tracker-app-pied.vercel.app/) |
+| 📦 **Source Code** | [github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker) |
+| ☁️ **Hosting** | Vercel (Global CDN, static-hosted) |
+| 🔐 **Data** | 100% local — stored in your browser's IndexedDB |
+| 💸 **Cost** | Free & open source |
+
+The hosted version runs **fully in-browser**. Every core feature — the precision timer, analytics, gamification, PiP floating timer, AI assistant, and export/import — works without any server. The optional Python desktop daemon is only needed for native active-window detection on Windows.
 
 ---
 
@@ -72,7 +101,7 @@ chmod +x setup.sh && ./setup.sh
 
 ### ✅ Latest Features (2025)
 - **Cross-Platform Ready**: Windows, macOS, Linux
-- **Vercel-Deployed**: Works on Vercel without backend requirements
+- **Vercel-Deployed**: Works on Vercel without backend requirements — [see it live](https://study-tracker-app-pied.vercel.app/)
 - **App Usage Analytics**: Track which apps you use and how long
 - **Browser Activity**: See your browsing patterns
 - **Auto-Setup**: One-click setup scripts for all platforms
@@ -155,7 +184,7 @@ In an era of data harvesting, FlowTrack Pro is a fortress.
 
 ### 📁 Detailed Directory Map
 ```text
-FlowTrack-Pro/
+The-Ultimate-Master-Study-Tracker/
 ├── .gemini/                # Configuration for advanced AI assistance
 ├── public/                 # Static Assets
 │   ├── manifest.json       # PWA transformation settings
@@ -234,6 +263,7 @@ Using **Dexie.js**, we implement a "Transactional Sync":
 - **Motion**: [Framer Motion](https://www.framer.com/motion/)
 - **Date Math**: [date-fns](https://date-fns.org/)
 - **Graphs**: [Recharts](https://recharts.org/)
+- **Hosting**: [Vercel](https://vercel.com/) → [Live App](https://study-tracker-app-pied.vercel.app/)
 
 ---
 
@@ -250,15 +280,20 @@ If you want to run FlowTrack with local activity tracking (foreground window / t
    - Start the Vite server and open FlowTrack in your browser.
 
 ### 🌐 Manual Developer Setup
-1. **Install Node.js dependencies**:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker.git
+   cd The-Ultimate-Master-Study-Tracker
+   ```
+2. **Install Node.js dependencies**:
    ```bash
    npm install
    ```
-2. **Start the Web app developer server**:
+3. **Start the Web app developer server**:
    ```bash
    npm run dev
    ```
-3. **Start the Python activity tracker (optional)**:
+4. **Start the Python activity tracker (optional)**:
    ```bash
    python activity_tracker.py
    ```
@@ -267,7 +302,7 @@ If you want to run FlowTrack with local activity tracking (foreground window / t
 
 ## 🐍 Python Activity Tracker (`activity_tracker.py`) — OPTIONAL
 
-> **⚠️ Important**: The Python backend is **100% OPTIONAL**. FlowTrack works perfectly fine without it. All core features (timer, analytics, subjects, AI assistant, PiP, gamification, export/import) are fully browser-based and do not depend on Python at all.
+> **⚠️ Important**: The Python backend is **100% OPTIONAL**. FlowTrack works perfectly fine without it. All core features (timer, analytics, subjects, AI assistant, PiP, gamification, export/import) are fully browser-based and do not depend on Python at all. This is exactly why the [live Vercel deployment](https://study-tracker-app-pied.vercel.app/) works flawlessly with no server.
 
 ### What does it do?
 
@@ -332,7 +367,7 @@ python activity_tracker.py 5002
 
 ## 🌐 Cloud Deployment (Vercel / Cloudflare Pages)
 
-FlowTrack is designed to be fully static-hostable! You can deploy it to **Vercel** or **Cloudflare Pages** in less than 2 minutes.
+FlowTrack is designed to be fully static-hostable! You can deploy it to **Vercel** or **Cloudflare Pages** in less than 2 minutes. This exact project is already **live on Vercel** at 👉 [study-tracker-app-pied.vercel.app](https://study-tracker-app-pied.vercel.app/).
 
 ### ⚡ Deployment with Vercel / Cloudflare:
 1. **Push to GitHub**: Push your codebase to a private or public GitHub repository.
@@ -389,7 +424,7 @@ FlowTrack Pro is powered by an amazing, growing community of learners, developer
 
 | ⭐ Star it | 🍴 Fork it | 🐛 Report Bugs | 💡 Suggest Features |
 |:---:|:---:|:---:|:---:|
-| [Click Here](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers) | [Click Here](https://github.com/sudhirsingh01/FlowTrack-Pro/fork) | [Open Issue](https://github.com/sudhirsingh01/FlowTrack-Pro/issues/new) | [Open Discussion](https://github.com/sudhirsingh01/FlowTrack-Pro/discussions) |
+| [Click Here](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/stargazers) | [Click Here](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/fork) | [Open Issue](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/issues/new) | [Open Discussion](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/discussions) |
 
 </div>
 
@@ -401,7 +436,7 @@ Everyone who forks this repository to build, learn, or customize their own versi
 
 <div align="center">
 
-[![Forkers Repo Roster](https://reporoster.com/forks/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/network/members)
+[![Forkers Repo Roster](https://reporoster.com/forks/SudhirDevOps1/The-Ultimate-Master-Study-Tracker)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/network/members)
 
 </div>
 
@@ -415,7 +450,7 @@ A huge shout-out to every single contributor who has committed code, fixed bugs,
 
 <div align="center">
 
-[![Contributors](https://contrib.rocks/image?repo=sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=SudhirDevOps1/The-Ultimate-Master-Study-Tracker)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/graphs/contributors)
 
 </div>
 
@@ -425,7 +460,7 @@ A huge shout-out to every single contributor who has committed code, fixed bugs,
 
 <div align="center">
 
-[![Contributors Repo Roster](https://reporoster.com/contributors/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
+[![Contributors Repo Roster](https://reporoster.com/contributors/SudhirDevOps1/The-Ultimate-Master-Study-Tracker)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/graphs/contributors)
 
 </div>
 
@@ -437,9 +472,9 @@ Watch our community grow in real time! Every star matters and helps more learner
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sudhirsingh01/FlowTrack-Pro&type=Date)](https://star-history.com/#sudhirsingh01/FlowTrack-Pro&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=SudhirDevOps1/The-Ultimate-Master-Study-Tracker&type=Date)](https://star-history.com/#SudhirDevOps1/The-Ultimate-Master-Study-Tracker&Date)
 
-[![Stargazers Repo Roster](https://reporoster.com/stars/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers)
+[![Stargazers Repo Roster](https://reporoster.com/stars/SudhirDevOps1/The-Ultimate-Master-Study-Tracker)](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker/stargazers)
 
 </div>
 
@@ -455,8 +490,8 @@ We follow a **strict, professional contribution workflow** to keep the codebase 
 2. **🍴 Fork the repository** — click the `Fork` button at the top-right of the GitHub page.
 3. **📥 Clone your fork locally**:
    ```bash
-   git clone https://github.com/<your-username>/FlowTrack-Pro.git
-   cd FlowTrack-Pro
+   git clone https://github.com/<your-username>/The-Ultimate-Master-Study-Tracker.git
+   cd The-Ultimate-Master-Study-Tracker
    ```
 4. **🌿 Create a feature branch**:
    ```bash
@@ -488,6 +523,8 @@ We follow a **strict, professional contribution workflow** to keep the codebase 
 ## 📜 Version Credits & Info
 - **FlowTrack Pro v2.2.0**
 - **Engineered by Sudhir Singh for the Global Student Community.**
+- **Live App**: [study-tracker-app-pied.vercel.app](https://study-tracker-app-pied.vercel.app/)
+- **Repository**: [github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker](https://github.com/SudhirDevOps1/The-Ultimate-Master-Study-Tracker)
 - **Privacy Policy**: 100% Local. AI API keys are stored securely in your browser's IndexedDB and are never shared or uploaded.
 
 <div align="center">
@@ -499,6 +536,8 @@ We follow a **strict, professional contribution workflow** to keep the codebase 
 If FlowTrack Pro helped you build a better study habit, please consider:
 
 ⭐ **Starring** this repository &nbsp;•&nbsp; 🍴 **Forking** it to build your own version &nbsp;•&nbsp; 🤝 **Contributing** a feature or fix &nbsp;•&nbsp; 📢 **Sharing** it with fellow learners
+
+[![Try it Live](https://img.shields.io/badge/🚀%20Try%20FlowTrack%20Pro%20Live-study--tracker--app-000000?style=for-the-badge&logo=vercel)](https://study-tracker-app-pied.vercel.app/)
 
 **Made with ❤️, discipline, and relentless focus.**
 
