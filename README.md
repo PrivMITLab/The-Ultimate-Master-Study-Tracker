@@ -1,6 +1,46 @@
+<div align="center">
+
 # 🚀 FlowTrack Pro: The Ultimate Master Study Tracker
 
-> **The professional-grade, strict productivity ecosystem built for relentless learners.**
+**The professional-grade, strict productivity ecosystem built for relentless learners.**
+
+<!-- ============ BADGES ============ -->
+[![Stars](https://img.shields.io/github/stars/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=github&color=FFD700&label=Stars)](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers)
+[![Forks](https://img.shields.io/github/forks/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=git&color=00C2FF&label=Forks)](https://github.com/sudhirsingh01/FlowTrack-Pro/network/members)
+[![Contributors](https://img.shields.io/github/contributors/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=opensourceinitiative&color=32CD32&label=Contributors)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
+[![Issues](https://img.shields.io/github/issues/sudhirsingh01/FlowTrack-Pro?style=for-the-badge&logo=github&color=FF6B6B&label=Issues)](https://github.com/sudhirsingh01/FlowTrack-Pro/issues)
+[![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge&logo=opensourceinitiative)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge&logo=git)](CONTRIBUTING.md)
+[![Made with React](https://img.shields.io/badge/Made%20with-React%2018-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/Type%20Safe-TypeScript-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+
+<sub>⭐ If FlowTrack Pro helps you focus better, **star this repo** — it genuinely motivates continued development!</sub>
+
+</div>
+
+---
+
+## 📚 Table of Contents
+
+- [Quick Start](#-quick-start--one-click)
+- [Executive Summary](#-executive-summary)
+- [Premium Design Philosophy](#-premium-design-philosophy)
+- [Master Feature Breakdown](#-master-feature-breakdown)
+- [Technical Architecture](#-technical-architecture--developer-map)
+- [Deep Logic Implementations](#-deep-logic-implementations)
+- [Technology Specification](#-technology-specification)
+- [Deployment & Setup](#-deployment--setup)
+- [Python Activity Tracker](#-python-activity-tracker-activity_trackerpy--optional)
+- [Cloud Deployment](#-cloud-deployment-vercel--cloudflare-pages)
+- [Local AI & Ollama Integration](#-local-ai--ollama-integration)
+- [Usage & Strict Design Guidelines](#-usage--strict-design-guidelines)
+- [🌟 Community & Support](#-community--support)
+- [🍴 Our Amazing Forkers](#-our-amazing-forkers)
+- [🤝 Our Amazing Contributors](#-our-amazing-contributors)
+- [🌠 Stargazers Over Time](#-stargazers-over-time)
+- [How to Contribute](#-how-to-contribute)
+- [Version Credits & Info](#-version-credits--info)
 
 ---
 
@@ -341,82 +381,107 @@ To use the AI Assistant fully offline and private with **Ollama**:
 
 ---
 
-## 🤝 Contributing
+## 🌟 Community & Support
 
-Contributions are the fuel that keeps FlowTrack Pro relentless. Whether it's a bug fix, a new theme, or a feature — every pull request is welcome.
+FlowTrack Pro is powered by an amazing, growing community of learners, developers, and contributors. Every ⭐ **star**, 🍴 **fork**, and 🤝 **pull request** directly fuels the roadmap and keeps this project alive.
 
-### 🛠️ How to Contribute
-1. **Fork** the repository (click the `Fork` button at the top-right).
-2. **Clone** your fork:
-   ```bash
-   git clone https://github.com/your-username/FlowTrack-Pro.git
-   ```
-3. **Create a branch**:
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-4. **Commit** your changes:
-   ```bash
-   git commit -m "feat: add amazing feature"
-   ```
-5. **Push** and open a **Pull Request**:
-   ```bash
-   git push origin feature/amazing-feature
-   ```
+<div align="center">
 
-### 📌 Contribution Guidelines
-- Follow the existing TypeScript + ESLint code style.
-- Keep components modular and inside the correct folder (see the Directory Map above).
-- Write clear commit messages using [Conventional Commits](https://www.conventionalcommits.org/).
-- Test locally with `npm run dev` before submitting.
+| ⭐ Star it | 🍴 Fork it | 🐛 Report Bugs | 💡 Suggest Features |
+|:---:|:---:|:---:|:---:|
+| [Click Here](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers) | [Click Here](https://github.com/sudhirsingh01/FlowTrack-Pro/fork) | [Open Issue](https://github.com/sudhirsingh01/FlowTrack-Pro/issues/new) | [Open Discussion](https://github.com/sudhirsingh01/FlowTrack-Pro/discussions) |
+
+</div>
 
 ---
 
-## 👥 Our Amazing Contributors
+## 🍴 Our Amazing Forkers
 
-A huge thank you to everyone who has contributed code, ideas, and energy to FlowTrack Pro. **Every face below is a real builder of this project.** 💜
+Everyone who forks this repository to build, learn, or customize their own version of FlowTrack Pro is showcased here automatically with their **GitHub profile picture**.
 
-<a href="https://github.com/SudhirSingh/FlowTrack-Pro/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=SudhirSingh/FlowTrack-Pro" alt="FlowTrack Pro Contributors" />
-</a>
+<div align="center">
 
-> _Made with [contrib.rocks](https://contrib.rocks). The grid above automatically updates with the profile picture of every merged contributor._
+[![Forkers Repo Roster](https://reporoster.com/forks/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/network/members)
 
----
+</div>
 
-## 🍴 People Who Forked
-
-These builders forked FlowTrack Pro to remix, extend, and ship their own ideas. **Their profile pictures appear automatically below.**
-
-[![Forkers](https://reporoster.com/forks/dark/SudhirSingh/FlowTrack-Pro)](https://github.com/SudhirSingh/FlowTrack-Pro/network/members)
-
-> _Powered by [reporoster](https://reporoster.com). Fork the repo and your avatar joins this wall automatically._
+> 🔁 The roster above updates automatically and displays the **live profile picture** of every user who has forked this repository. Fork the repo today to see your avatar appear here!
 
 ---
 
-## ⭐ Our Stargazers — Thank You!
+## 🤝 Our Amazing Contributors
 
-If FlowTrack Pro helped you focus, drop a ⭐! Every star fuels the mission — and **your profile picture will proudly appear on this wall.**
+A huge shout-out to every single contributor who has committed code, fixed bugs, improved docs, or reviewed pull requests. Your **profile picture** is displayed below, generated live from the commit history — thank you for making FlowTrack Pro better! 🙌
 
-[![Stargazers](https://reporoster.com/stars/dark/SudhirSingh/FlowTrack-Pro)](https://github.com/SudhirSingh/FlowTrack-Pro/stargazers)
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/SudhirSingh/FlowTrack-Pro/stargazers">
-    <img src="https://img.shields.io/github/stars/SudhirSingh/FlowTrack-Pro?style=for-the-badge&logo=github&color=FFD700&labelColor=1a1a2e" alt="GitHub Stars" />
-  </a>
-  <a href="https://github.com/SudhirSingh/FlowTrack-Pro/network/members">
-    <img src="https://img.shields.io/github/forks/SudhirSingh/FlowTrack-Pro?style=for-the-badge&logo=github&color=8A2BE2&labelColor=1a1a2e" alt="GitHub Forks" />
-  </a>
-  <a href="https://github.com/SudhirSingh/FlowTrack-Pro/issues">
-    <img src="https://img.shields.io/github/issues/SudhirSingh/FlowTrack-Pro?style=for-the-badge&logo=github&color=00CED1&labelColor=1a1a2e" alt="GitHub Issues" />
-  </a>
-</p>
+[![Contributors](https://contrib.rocks/image?repo=sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
 
-> _Powered by [reporoster](https://reporoster.com). Star the repo and your avatar automatically joins this wall._
+</div>
+
+> 🧩 Made your first PR? Your GitHub avatar will automatically appear in the grid above within a few hours of merging.
+
+### 🏆 Top Contributors Leaderboard
+
+<div align="center">
+
+[![Contributors Repo Roster](https://reporoster.com/contributors/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/graphs/contributors)
+
+</div>
 
 ---
 
-> **ℹ️ Note:** The contributor, fork, and star walls above pull live avatars directly from GitHub. Replace `SudhirSingh/FlowTrack-Pro` in the image URLs with your actual `owner/repository` once the project is published, and the profile pictures will render automatically for everyone who forks, contributes, or stars.
+## 🌠 Stargazers Over Time
+
+Watch our community grow in real time! Every star matters and helps more learners discover FlowTrack Pro.
+
+<div align="center">
+
+[![Star History Chart](https://api.star-history.com/svg?repos=sudhirsingh01/FlowTrack-Pro&type=Date)](https://star-history.com/#sudhirsingh01/FlowTrack-Pro&Date)
+
+[![Stargazers Repo Roster](https://reporoster.com/stars/sudhirsingh01/FlowTrack-Pro)](https://github.com/sudhirsingh01/FlowTrack-Pro/stargazers)
+
+</div>
+
+> ⭐ **Every stargazer's profile picture** is displayed live above via the auto-generated roster. Star this repository now and see your avatar join the wall of supporters!
+
+---
+
+## 🙌 How to Contribute
+
+We follow a **strict, professional contribution workflow** to keep the codebase clean and production-ready. Follow these steps to get your avatar featured on this README:
+
+1. **⭐ Star the repository** — helps others discover the project and shows your support.
+2. **🍴 Fork the repository** — click the `Fork` button at the top-right of the GitHub page.
+3. **📥 Clone your fork locally**:
+   ```bash
+   git clone https://github.com/<your-username>/FlowTrack-Pro.git
+   cd FlowTrack-Pro
+   ```
+4. **🌿 Create a feature branch**:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+5. **💻 Make your changes** — follow the existing code style, keep TypeScript strict-mode clean, and ensure `npm run build` passes.
+6. **✅ Commit using conventional commits**:
+   ```bash
+   git commit -m "feat: add streak freeze mechanic"
+   ```
+7. **🚀 Push and open a Pull Request**:
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+8. **🔍 Wait for review** — a maintainer will review, request changes if needed, and merge.
+9. **🎉 Celebrate** — once merged, your GitHub profile picture will automatically appear in the [Contributors](#-our-amazing-contributors) section above!
+
+### 📋 Contribution Rules (Strict)
+
+- ✅ All PRs must build successfully (`npm run build`) with zero TypeScript errors.
+- ✅ Follow the existing folder structure (`components/`, `hooks/`, `store/`, `utils/`, etc.).
+- ✅ No breaking changes to the local-first / privacy-first architecture without discussion.
+- ✅ Write clear, descriptive commit messages and PR descriptions.
+- ✅ Be respectful and constructive in code reviews and discussions.
+- ❌ Do not commit `.env` files, API keys, or personal credentials.
 
 ---
 
@@ -424,3 +489,17 @@ If FlowTrack Pro helped you focus, drop a ⭐! Every star fuels the mission — 
 - **FlowTrack Pro v2.2.0**
 - **Engineered by Sudhir Singh for the Global Student Community.**
 - **Privacy Policy**: 100% Local. AI API keys are stored securely in your browser's IndexedDB and are never shared or uploaded.
+
+<div align="center">
+
+---
+
+### 💛 Show Your Support
+
+If FlowTrack Pro helped you build a better study habit, please consider:
+
+⭐ **Starring** this repository &nbsp;•&nbsp; 🍴 **Forking** it to build your own version &nbsp;•&nbsp; 🤝 **Contributing** a feature or fix &nbsp;•&nbsp; 📢 **Sharing** it with fellow learners
+
+**Made with ❤️, discipline, and relentless focus.**
+
+</div>
