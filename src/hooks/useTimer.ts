@@ -196,10 +196,15 @@ export function useTimer() {
       void state.fetchBackendData();
 
       if (state.timer.activeSessionId && !state.timer.isPaused) {
+        const url = state.backendUrl;
+        if (!url) {
+          state.setActiveWindow("");
+          return;
+        }
         try {
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 1500);
-          const res = await fetch("http://localhost:5001/active-window", { signal: controller.signal });
+          const res = await fetch(`${url}/active-window`, { signal: controller.signal });
           clearTimeout(timeoutId);
           const data = await res.json();
           if (data && typeof data.title === "string") {

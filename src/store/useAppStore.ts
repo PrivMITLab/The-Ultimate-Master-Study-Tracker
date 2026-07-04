@@ -55,6 +55,8 @@ export interface AppState {
   backendStats: any | null;
   backendActivities: any[];
   isBackendConnected: boolean;
+  backendUrl: string;
+  setBackendUrl: (url: string) => Promise<void>;
   fetchBackendData: () => Promise<void>;
   updateDailyGoalStreak: (newSessions: StudySession[]) => Promise<void>;
   initApp: () => Promise<void>;
@@ -198,15 +200,33 @@ export const useAppStore = create<AppState>()((set: any, get: any) => ({
   backendStats: null,
   backendActivities: [],
   isBackendConnected: false,
+  backendUrl: "http://localhost:5001",
+  setBackendUrl: async (url: string) => {
+    let cleanUrl = url.trim().replace(/\/$/, "");
+    if (cleanUrl && !/^https?:\/\//i.test(cleanUrl)) {
+      cleanUrl = "http://" + cleanUrl;
+    }
+    await db.settings.put({ key: "backendUrl", value: cleanUrl });
+    set({ backendUrl: cleanUrl });
+    void get().fetchBackendData();
+  },
   fetchBackendData: async () => {
+    const url = get().backendUrl;
+    if (!url) {
+      set({ isBackendConnected: false });
+      return;
+    }
     try {
-      const statsRes = await fetch("http://localhost:5001/stats?range=all");
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2000);
+      const statsRes = await fetch(`${url}/stats?range=all`, { signal: controller.signal });
       if (!statsRes.ok) throw new Error("Failed to fetch stats");
       const statsData = await statsRes.json();
       
-      const activitiesRes = await fetch("http://localhost:5001/export?type=activities&format=json");
+      const activitiesRes = await fetch(`${url}/export?type=activities&format=json`, { signal: controller.signal });
       if (!activitiesRes.ok) throw new Error("Failed to fetch activities");
       const activitiesData = await activitiesRes.json();
+      clearTimeout(timeoutId);
 
       set({
         backendStats: statsData,
@@ -220,7 +240,7 @@ export const useAppStore = create<AppState>()((set: any, get: any) => ({
 
   initApp: async () => {
     try {
-      const [subjects, sessions, timerSetting, pomodoroSetting, goalSetting, strictFocusSetting, weeklyTargetSetting, focusMusicSetting, notificationsSetting, keyboardShortcutsSetting, themeSetting, achievementsSetting, dailyGoalHitStreakSetting, autoPauseOnHiddenSetting, profileSetting, aiConfigSetting, autoCarryForwardSetting] = await Promise.all([
+      const [subjects, sessions, timerSetting, pomodoroSetting, goalSetting, strictFocusSetting, weeklyTargetSetting, focusMusicSetting, notificationsSetting, keyboardShortcutsSetting, themeSetting, achievementsSetting, dailyGoalHitStreakSetting, autoPauseOnHiddenSetting, profileSetting, aiConfigSetting, autoCarryForwardSetting, backendUrlSetting] = await Promise.all([
         db.subjects.toArray(),
         db.sessions.toArray(),
         db.settings.get("timer"),
@@ -238,6 +258,7 @@ export const useAppStore = create<AppState>()((set: any, get: any) => ({
         db.settings.get("user_profile"),
         db.settings.get("ai_config"),
         db.settings.get("autoCarryForward"),
+        db.settings.get("backendUrl"),
       ]);
 
       let finalSessions = [...sessions];
@@ -385,6 +406,7 @@ export const useAppStore = create<AppState>()((set: any, get: any) => ({
         profile: profileSetting ? JSON.parse(profileSetting.value) : { name: "", age: "", profession: "", goal: "" },
         aiConfig: aiConfigSetting ? JSON.parse(aiConfigSetting.value) : { provider: "local_rules", apiKey: "", model: "", ollamaUrl: "http://localhost:11434" },
         autoCarryForward: autoCarryEnabled,
+        backendUrl: backendUrlSetting?.value ?? "http://localhost:5001",
         loading: false,
       });
       void get().fetchBackendData();
@@ -556,16 +578,19 @@ export const useAppStore = create<AppState>()((set: any, get: any) => ({
           parsedSettings[s.key] = s.value;
         });
       }
-      await fetch("http://localhost:5001/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          subjects,
-          sessions,
-          settings: parsedSettings,
-          activities: activities || []
-        })
-      });
+      const url = get().backendUrl;
+      if (url) {
+        await fetch(`${url}/sync`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            subjects,
+            sessions,
+            settings: parsedSettings,
+            activities: activities || []
+          })
+        });
+      }
     } catch (e) {
       console.warn("Python backend offline. Could not restore sqlite activities tracking records.", e);
     }

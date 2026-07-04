@@ -155,7 +155,16 @@ export function SettingsPage() {
   const user = useAppStore((state: AppState) => state.user);
   const cloudSyncStatus = useAppStore((state: AppState) => state.cloudSyncStatus);
 
+  const backendUrl = useAppStore((state: AppState) => state.backendUrl);
+  const setBackendUrl = useAppStore((state: AppState) => state.setBackendUrl);
+  const isBackendConnected = useAppStore((state: AppState) => state.isBackendConnected);
+
   const [profileName, setProfileName] = useState(profile?.name ?? "");
+  const [inputBackendUrl, setInputBackendUrl] = useState(backendUrl);
+
+  useEffect(() => {
+    setInputBackendUrl(backendUrl);
+  }, [backendUrl]);
   const [profileAge, setProfileAge] = useState(profile?.age ?? "");
   const [profileProfession, setProfileProfession] = useState(profile?.profession ?? "");
   const [profileGoal, setProfileGoal] = useState(profile?.goal ?? "");
@@ -356,10 +365,12 @@ export function SettingsPage() {
                 const settingsList = await db.settings.toArray();
                 let backendActivities: any[] = [];
                 try {
-                  const res = await fetch("http://localhost:5001/export?type=activities&format=json");
-                  if (res.ok) {
-                    const data = await res.json();
-                    backendActivities = data.activities || [];
+                  if (backendUrl) {
+                    const res = await fetch(`${backendUrl}/export?type=activities&format=json`);
+                    if (res.ok) {
+                      const data = await res.json();
+                      backendActivities = data.activities || [];
+                    }
                   }
                 } catch (e) {
                   console.warn("Backend offline or unreachable, exporting without backend activities", e);
@@ -666,6 +677,73 @@ export function SettingsPage() {
           </div>
         </Panel>
       </div>
+
+      {/* Local Python Backend Configuration Panel */}
+      <Panel className="space-y-4 border-l-4 border-emerald-500 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/10">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-xl font-semibold text-white flex items-center gap-2">🐍 Local Python Tracker Backend</h3>
+            <p className="mt-1 text-sm text-slate-400">
+              Configure connection to the python script running on your PC. Fallback mode is active when disconnected.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5">
+            <span className={`h-2.5 w-2.5 rounded-full ${isBackendConnected ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}`} />
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              {isBackendConnected ? "Connected" : "Offline Mode"}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div className="flex-1 space-y-2">
+            <label className="block text-sm text-slate-300">Backend URL (e.g. Local PC IP or localhost)</label>
+            <input
+              type="text"
+              value={inputBackendUrl}
+              onChange={(e) => setInputBackendUrl(e.target.value)}
+              className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white focus:border-emerald-400 focus:outline-none font-mono"
+              placeholder="e.g. http://localhost:5001"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={async () => {
+                try {
+                  let testUrl = inputBackendUrl.trim().replace(/\/$/, "");
+                  if (testUrl && !/^https?:\/\//i.test(testUrl)) {
+                    testUrl = "http://" + testUrl;
+                  }
+                  const res = await fetch(`${testUrl}/health`);
+                  if (res.ok) {
+                    const data = await res.json();
+                    showMessage(`Connected successfully! Server version: ${data.version || "Unknown"}`);
+                  } else {
+                    showMessage("❌ Server responded with an error status.");
+                  }
+                } catch (e) {
+                  showMessage("❌ Could not connect to local server. Make sure START.bat is running on your PC.");
+                }
+              }}
+              className="rounded-2xl border border-white/15 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/8 hover:scale-102"
+            >
+              ⚡ Test Connection
+            </button>
+            <button
+              onClick={async () => {
+                await setBackendUrl(inputBackendUrl);
+                showMessage("Backend URL configuration updated successfully.");
+              }}
+              className="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 font-bold text-slate-950 shadow-lg hover:scale-105 transition-transform"
+            >
+              💾 Save Connection
+            </button>
+          </div>
+        </div>
+        <p className="text-xs text-slate-400">
+          💡 <strong>Tip for Vercel:</strong> If you are opening this live Vercel link, keep the URL as <code>http://localhost:5001</code> to connect to your local PC. Or if you want to sync with a network PC, enter its local IP address (e.g., <code>http://192.168.1.15:5001</code>).
+        </p>
+      </Panel>
 
       {/* Danger Zone */}
       <Panel className="space-y-4 border border-red-500/20 bg-red-950/5">
